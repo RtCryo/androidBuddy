@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">homeBuddy</string>
+    <string name="brand_home">home</string>
+    <string name="brand_buddy">Buddy</string>
+    <string name="unreachable">homeBuddy cannot be reached. Check that the homeBuddy computer is on and that this device is in the home network. The app keeps trying.</string>
+    <string name="certificate">The app cannot verify that this is your homeBuddy. If homeBuddy has a new certificate authority, install the app again from the homeBuddy computer.</string>
+    <string name="old_engine">This device\'s web engine is too old for the app. Update Android System WebView.</string>
+    <string name="address_in_use">Address of the homeBuddy computer: %1$s</string>
+    <string name="try_again">Try again</string>
+    <string name="change_address">Change address</string>
+    <string name="address_label">Address of the homeBuddy computer</string>
+    <string name="address_invalid">Enter the computer\'s address in the home network as four numbers, for example 192.168.1.20.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+</resources>

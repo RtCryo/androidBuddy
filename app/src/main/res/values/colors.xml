@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The slate palette of authBuddy's design system, which belongs to no product. -->
+<resources>
+    <color name="primary">#475569</color>
+    <color name="page">#f6f7f9</color>
+    <color name="surface">#ffffff</color>
+    <color name="text_strong">#1e2a4a</color>
+    <color name="text_muted">#59677a</color>
+    <color name="danger">#a53030</color>
+</resources>

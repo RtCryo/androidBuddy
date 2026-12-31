@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits"
+  ],
+  "packageRules": [
+    {
+      "description": "Libraries that end up in the app change what users run, so they trigger a patch release.",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["androidx.**"],
+      "semanticCommitType": "fix"
+    }
+  ]
+}

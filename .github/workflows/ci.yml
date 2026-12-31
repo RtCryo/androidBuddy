@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+      openspec: ${{ steps.filter.outputs.openspec }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # On push to main every job runs, so main is always fully verified.
+      - name: Detect changed areas
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            app:
+              - 'app/**'
+              - 'gradle/**'
+              - 'scripts/**'
+              - '*.gradle.kts'
+              - 'gradle.properties'
+              - 'gradlew*'
+              - 'version.txt'
+              - '.github/workflows/ci.yml'
+            openspec:
+              - 'openspec/**'
+              - '.github/workflows/ci.yml'
+
+  app:
+    name: app
+    needs: changes
+    if: needs.changes.outputs.app == 'true' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Lint the install script
+        shell: pwsh
+        run: |
+          $findings = Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Warning, Error -ExcludeRule PSAvoidUsingWriteHost
+          $findings | Format-Table -AutoSize
+          if ($findings) { exit 1 }
+
+      # The app is built for one installation; CI stands in with a certificate authority of its own.
+      - name: Make a certificate authority for this run
+        run: >
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1
+          -subj '/CN=CI' -keyout "$RUNNER_TEMP/ca.key" -out "$RUNNER_TEMP/ca.crt"
+
+      - name: Lint, test, and build
+        run: >
+          bash gradlew lint testDebugUnitTest assembleRelease
+          -Phomebuddy.domain=homebuddy.home.arpa
+          -Phomebuddy.address=192.168.1.2
+          -Phomebuddy.ca="$RUNNER_TEMP/ca.crt"
+
+  openspec:
+    name: OpenSpec
+    needs: changes
+    if: needs.changes.outputs.openspec == 'true' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Validate OpenSpec changes and specs
+        run: npx --yes @fission-ai/openspec@1.13.2 validate --all --strict --no-interactive
+
+  # The single status check that branch protection requires. It reports on every
+  # pull request and push; skipped jobs count as passed.
+  ci:
+    name: ci
+    if: always()
+    needs: [changes, app, openspec]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the results of the needed jobs
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -q -E '"(failure|cancelled)"'; then
+            echo "At least one job failed or was cancelled." >&2
+            exit 1
+          fi
