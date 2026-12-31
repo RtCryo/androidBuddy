@@ -18,10 +18,10 @@
 ## 4. Delivery
 
 - [x] 4.1 Write `scripts/install.ps1`. Verify under both PowerShell versions: first install, update, missing CA, no device, two devices, and that `git status` shows no key or certificate.
-- [ ] 4.2 Add CI, pull-request title check, release-please, and Renovate. Verify that `ci` passes without any file of the installation.
+- [x] 4.2 Add CI, pull-request title check, release-please, and Renovate. Verify that `ci` passes without any file of the installation.
 - [x] 4.3 Write `README.md`, `docs/ARCHITECTURE.md`, and `docs/README.md`: structure, building, installing, updating, a new CA, a lost key, adding a product. Verify that all links resolve.
 
 ## 5. Completion
 
 - [x] 5.1 Run `./gradlew lint test assembleRelease` and `openspec validate add-android-app --strict`. Verify that all pass.
-- [ ] 5.2 Archive the change, then open the pull request.
+- [x] 5.2 Archive the change, then open the pull request.
