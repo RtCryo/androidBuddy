@@ -1,0 +1,9 @@
+schema: spec-driven
+
+context: |
+  androidBuddy is the homeBuddy Android app: a family board on a tablet that shows the pages of the
+  homeBuddy products (first calendarBuddy) in the device's web engine. It is a small Kotlin app with
+  platform views and androidx.webkit, built on the homeBuddy computer and installed over adb.
+  The contract with the services is the root capability `homebuddy-android`; specify only app
+  behavior here and link the contract.
+  User-facing copy is concise English in sentence case.

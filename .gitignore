@@ -1,0 +1,19 @@
+# AI assistant tooling
+.opencode/
+.claude/
+.agents/
+
+# Files of the installation: signing key and CA certificate
+secrets/
+*.jks
+*.keystore
+*.crt
+*.pem
+
+# Build output and local configuration
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+.vscode/
