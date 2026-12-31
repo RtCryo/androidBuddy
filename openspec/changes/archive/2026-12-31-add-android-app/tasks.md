@@ -8,7 +8,7 @@
 ## 2. Rules and connection
 
 - [x] 2.1 Implement `AddressRules`, `HomeAddress`, and `ConnectProxy` with JVM tests for every row of the root address table, similar-looking names, accepted addresses, and refused proxy requests. Verify that `./gradlew test` passes.
-- [ ] 2.2 Implement the web view with the rules, microphone, trust configuration from the build inputs, sign-in storage, and the version. Verify on the tablet the scenarios of `app-pages` and of trust.
+- [x] 2.2 Implement the web view with the rules, microphone, trust configuration from the build inputs, sign-in storage, and the version. Verify on the tablet the scenarios of `app-pages` and of trust.
 
 ## 3. Board and failures
 

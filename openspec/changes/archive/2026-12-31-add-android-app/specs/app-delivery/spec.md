@@ -2,7 +2,7 @@
 
 ## Purpose
 
-How the app is built, installed, checked, and released. Implements `homebuddy-delivery` as changed by the root change [`add-homebuddy-android`](../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-delivery/spec.md).
+How the app is built, installed, checked, and released. Implements `homebuddy-delivery` as changed by the root change [`add-homebuddy-android`](../../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-delivery/spec.md).
 
 ## ADDED Requirements
 

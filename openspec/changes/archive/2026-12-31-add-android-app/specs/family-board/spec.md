@@ -2,7 +2,7 @@
 
 ## Purpose
 
-How the app behaves on the tablet. Implements the root capability [`homebuddy-android`](../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md).
+How the app behaves on the tablet. Implements the root capability [`homebuddy-android`](../../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md).
 
 ## ADDED Requirements
 

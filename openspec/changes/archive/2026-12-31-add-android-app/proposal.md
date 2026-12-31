@@ -2,7 +2,7 @@
 
 ## Why
 
-The family's tablet shows homeBuddy in a browser that needs a hidden flag and a file written over adb, shows its own controls, lets the screen turn off, and does not come back after a restart. The root change [`add-homebuddy-android`](../../../../openspec/changes/add-homebuddy-android/proposal.md) replaces this with an app of our own and defines the contract [`homebuddy-android`](../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md). This change builds that app.
+The family's tablet shows homeBuddy in a browser that needs a hidden flag and a file written over adb, shows its own controls, lets the screen turn off, and does not come back after a restart. The root change [`add-homebuddy-android`](../../../../../openspec/changes/add-homebuddy-android/proposal.md) replaces this with an app of our own and defines the contract [`homebuddy-android`](../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md). This change builds that app.
 
 ## What Changes
 
@@ -27,5 +27,5 @@ None.
 ## Impact
 
 - This repository: everything.
-- Other services: none. calendarBuddy's [`refresh-open-calendar`](../../../../calendarBuddy/openspec/changes/refresh-open-calendar/proposal.md) is independent of this change.
+- Other services: none. calendarBuddy's [`refresh-open-calendar`](../../../../../calendarBuddy/openspec/changes/archive/2026-12-31-refresh-open-calendar/proposal.md) is independent of this change.
 - The homeBuddy computer needs the Android SDK; the tablet needs about 10 MB.

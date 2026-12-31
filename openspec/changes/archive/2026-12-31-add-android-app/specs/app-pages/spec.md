@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Which pages the app shows and what they may use. Implements the root capability [`homebuddy-android`](../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md).
+Which pages the app shows and what they may use. Implements the root capability [`homebuddy-android`](../../../../../../../openspec/changes/add-homebuddy-android/specs/homebuddy-android/spec.md).
 
 ## ADDED Requirements
 

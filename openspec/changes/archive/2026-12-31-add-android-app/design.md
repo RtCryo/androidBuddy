@@ -2,7 +2,7 @@
 
 ## Context
 
-The decisions that shape the app, their reasons, and the rejected alternatives are design decisions 1 to 10 of the root change [`add-homebuddy-android`](../../../../openspec/changes/add-homebuddy-android/design.md). This document records only how this repository implements them, and the findings of the spike.
+The decisions that shape the app, their reasons, and the rejected alternatives are design decisions 1 to 10 of the root change [`add-homebuddy-android`](../../../../../openspec/changes/add-homebuddy-android/design.md). This document records only how this repository implements them, and the findings of the spike.
 
 ## Goals / Non-Goals
 
@@ -44,3 +44,7 @@ At start, at a retry, and after a crashed engine the app first asks for the star
 The risks of the root design apply. In addition:
 
 - [The spike code grows into the app unreviewed] → It is thrown away or rewritten under tests in the later tasks.
+
+## Voice in the finished app
+
+The owner spoke with the assistant in the finished app on the tablet and reported that both modes work. The server log of that day holds conversations in the composed mode (turns, tool calls, confirmations); the all-in-one mode was last seen working in the spike build. Two composed-mode conversations after about an hour of rest ended with "too slow" on the first phrase and worked when repeated; this comes from the speech service on the computer, not from the app.
