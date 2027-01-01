@@ -6,4 +6,4 @@ context: |
   platform views and androidx.webkit, built on the homeBuddy computer and installed over adb.
   The contract with the services is the root capability `homebuddy-android`; specify only app
   behavior here and link the contract.
-  User-facing copy is concise English in sentence case.
+  User-facing copy is concise, in sentence case, in English and German (`values` and `values-de`); the calendar's language decides.

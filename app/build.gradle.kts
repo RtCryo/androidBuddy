@@ -29,6 +29,8 @@ android {
         buildConfigField("String", "ADDRESS", "\"${address.get()}\"")
     }
     buildFeatures { buildConfig = true }
+    // The app switches its language itself, so a bundle must not leave a language out.
+    bundle { language { enableSplit = false } }
     signingConfigs {
         if (keystore.isPresent) {
             create("release") {

@@ -43,6 +43,7 @@ import androidx.webkit.WebViewFeature
 class MainActivity : Activity() {
     private val rules = AddressRules(BuildConfig.DOMAIN)
     private lateinit var address: AddressStore
+    private lateinit var language: LanguageStore
     private var proxy: ConnectProxy? = null
     private var web: WebView? = null
     private lateinit var holder: ViewGroup
@@ -79,6 +80,8 @@ class MainActivity : Activity() {
         holder = findViewById(R.id.web)
         address = AddressStore(this)
         failure = FailureScreen(root, address) { load(wanted) }
+        language = LanguageStore(this)
+        failure.speak(language.current())
 
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE) ||
             !WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE_REVERSE_BYPASS)
@@ -131,6 +134,12 @@ class MainActivity : Activity() {
         }
         view.webViewClient = client
         view.webChromeClient = chrome
+        PageLanguage.listen(view, rules.languageOrigin) { heard ->
+            if (heard != language.current()) {
+                language.choose(heard)
+                failure.speak(heard)
+            }
+        }
         web = view
         holder.addView(view)
     }

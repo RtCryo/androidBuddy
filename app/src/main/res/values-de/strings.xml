@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unreachable">homeBuddy ist nicht erreichbar. Prüfe, ob der homeBuddy-Computer eingeschaltet ist und dieses Gerät im Heimnetz ist. Die App versucht es weiter.</string>
+    <string name="certificate">Die App kann nicht prüfen, ob das dein homeBuddy ist. Wenn homeBuddy eine neue Zertifizierungsstelle hat, installiere die App noch einmal vom homeBuddy-Computer aus.</string>
+    <string name="old_engine">Die Web-Engine dieses Geräts ist für die App zu alt. Aktualisiere Android System WebView.</string>
+    <string name="address_in_use">Adresse des homeBuddy-Computers: %1$s</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="change_address">Adresse ändern</string>
+    <string name="address_label">Adresse des homeBuddy-Computers</string>
+    <string name="address_invalid">Gib die Adresse des Computers im Heimnetz als vier Zahlen ein, zum Beispiel 192.168.1.20.</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+</resources>

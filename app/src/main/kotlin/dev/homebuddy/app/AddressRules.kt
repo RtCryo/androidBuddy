@@ -16,6 +16,9 @@ class AddressRules(private val domain: String) {
 
     val start = "https://${products.first()}.$domain/"
 
+    /** The origin whose pages say in which language the app's own screens are. */
+    val languageOrigin = "https://calendar.$domain"
+
     fun decide(url: String): Target = when {
         host(url) in shown -> Target.APP
         url.startsWith("https://", ignoreCase = true) -> Target.BROWSER

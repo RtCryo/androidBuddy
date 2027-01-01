@@ -103,6 +103,7 @@
                 android:visibility="gone">
 
                 <TextView
+                    android:id="@+id/address_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:labelFor="@+id/address_input"
