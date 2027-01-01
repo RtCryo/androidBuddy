@@ -20,4 +20,4 @@ None.
 
 ## Impact
 
-`AndroidManifest.xml` only. Android 16 and later ignore a fixed orientation on large screens; the family's tablet runs Android 8. Part of the root change [`improve-calendar-on-tablet`](https://github.com/RtCryo/homeBuddy/blob/main/openspec/changes/improve-calendar-on-tablet/proposal.md), which changes the shared contract `homebuddy-android`.
+`AndroidManifest.xml` only. Android 16 and later ignore a fixed orientation on large screens; the family's tablet runs Android 8. Part of the root change `improve-calendar-on-tablet`, which changes the shared contract `homebuddy-android`.
