@@ -2,7 +2,7 @@
 
 ## Why
 
-The family uses homeBuddy in German, but the app's own screens, shown when homeBuddy cannot be opened, are English only. Root contract: [`add-german-language`](../../../../openspec/changes/add-german-language/proposal.md).
+The family uses homeBuddy in German, but the app's own screens, shown when homeBuddy cannot be opened, are English only. Root contract: [`add-german-language`](../../../../../openspec/changes/add-german-language/proposal.md).
 
 ## What Changes
 
