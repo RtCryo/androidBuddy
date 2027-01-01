@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">homeBuddy</string>
-    <string name="brand_home">home</string>
-    <string name="brand_buddy">Buddy</string>
+    <string name="app_name" translatable="false">homeBuddy</string>
+    <string name="brand_home" translatable="false">home</string>
+    <string name="brand_buddy" translatable="false">Buddy</string>
     <string name="unreachable">homeBuddy cannot be reached. Check that the homeBuddy computer is on and that this device is in the home network. The app keeps trying.</string>
     <string name="certificate">The app cannot verify that this is your homeBuddy. If homeBuddy has a new certificate authority, install the app again from the homeBuddy computer.</string>
     <string name="old_engine">This device\'s web engine is too old for the app. Update Android System WebView.</string>
