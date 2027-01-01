@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/RtCryo/androidBuddy/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+
+### Features
+
+* show the app's own screens in German too ([#5](https://github.com/RtCryo/androidBuddy/issues/5)) ([8498128](https://github.com/RtCryo/androidBuddy/commit/8498128be4f9c09639f876cdd10997b69b6b5918))
+
 ## [1.1.0](https://github.com/RtCryo/androidBuddy/compare/v1.0.0...v1.1.0) (2027-01-01)
 
 
